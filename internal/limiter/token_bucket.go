@@ -34,7 +34,7 @@ func (l *TokenBucket) Allow(clientID string) (bool, error) {
 		redisClient.Client,
 		[]string{key},
 
-		config.AppConfig.BucketCapacity,
+		config.AppConfig.RateLimit,
 		config.AppConfig.RefillTokens,
 		int(config.AppConfig.RefillInterval.Seconds()),
 		now,
